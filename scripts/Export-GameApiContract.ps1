@@ -28,7 +28,7 @@ param(
     [string] $SnapshotOutput,
 
     [Parameter(Mandatory, ParameterSetName = 'SupportedBuilds')]
-    [ValidateCount(2, 2)]
+    [ValidateCount(1, 2)]
     [string[]] $BuildSnapshot,
 
     [Parameter(Mandatory, ParameterSetName = 'SupportedBuilds')]
@@ -500,12 +500,12 @@ function Assert-SnapshotMatchesInterop {
 function New-SupportedBuildsObject {
     param([Parameter(Mandatory)][string[]] $SnapshotPaths, [Parameter(Mandatory)][string[]] $Mappings)
 
-    if ([IO.Path]::GetFullPath($SnapshotPaths[0]) -ceq [IO.Path]::GetFullPath($SnapshotPaths[1])) {
+    if ($SnapshotPaths.Count -eq 2 -and [IO.Path]::GetFullPath($SnapshotPaths[0]) -ceq [IO.Path]::GetFullPath($SnapshotPaths[1])) {
         throw 'BuildSnapshot values must name two different files.'
     }
 
     $snapshots = @($SnapshotPaths | ForEach-Object { Read-ValidatedSnapshot $_ "Build snapshot '$_'" })
-    if ([string]$snapshots[0].steamBuildId -ceq [string]$snapshots[1].steamBuildId) {
+    if ($snapshots.Count -eq 2 -and [string]$snapshots[0].steamBuildId -ceq [string]$snapshots[1].steamBuildId) {
         throw 'BuildSnapshot values must contain different Steam build IDs.'
     }
 
@@ -532,7 +532,7 @@ function New-SupportedBuildsObject {
         if ($modToBuild.Values -cnotcontains $buildId) { throw "Build '$buildId' is not selected by any mod." }
     }
 
-    if ((Get-AssemblyIdentitySetSignature $snapshots[0]) -cne (Get-AssemblyIdentitySetSignature $snapshots[1])) {
+    if ($snapshots.Count -eq 2 -and (Get-AssemblyIdentitySetSignature $snapshots[0]) -cne (Get-AssemblyIdentitySetSignature $snapshots[1])) {
         throw 'Build snapshots have different assembly identities.'
     }
 
@@ -589,8 +589,8 @@ function Read-ValidatedSupportedBuilds {
     }
 
     $buildNames = @($supported.builds.PSObject.Properties.Name)
-    if ($buildNames.Count -ne 2 -or @($buildNames | Select-Object -Unique).Count -ne 2) {
-        throw 'Supported builds must contain exactly two builds.'
+    if ($buildNames.Count -lt 1 -or $buildNames.Count -gt 2 -or @($buildNames | Select-Object -Unique).Count -ne $buildNames.Count) {
+        throw 'Supported builds must contain one or two builds.'
     }
     foreach ($build in $buildNames) {
         if ($build -cnotmatch '^\d+$') { throw "Supported builds contains invalid build ID '$build'." }
@@ -1236,7 +1236,7 @@ function Export-Contract {
         }
 
         if ($directTypes.Count -ne 63) { throw "Expected 63 direct types, found $($directTypes.Count)." }
-        if ($directMembers.Count -ne 111) { throw "Expected 111 semantic metadata members before runtime targets, found $($directMembers.Count)." }
+        if ($directMembers.Count -ne 110) { throw "Expected 110 semantic metadata members before runtime targets, found $($directMembers.Count)." }
 
         foreach ($target in $runtimeTargets.Values | Where-Object Required) {
             $member = [ordered]@{ assembly = $target.Assembly; declaringType = $target.Type; kind = $target.Kind; signature = $target.Signature; isStatic = $false }
@@ -1251,10 +1251,10 @@ function Export-Contract {
             $key = "$($member.assembly)`u{1f}$($member.declaringType)`u{1f}$($member.signature)"
             if (-not $directMembers.ContainsKey($key)) { $directMembers[$key] = $member }
         }
-        if ($directMembers.Count -ne 137) { throw "Expected 137 direct members after required runtime targets, found $($directMembers.Count)." }
+        if ($directMembers.Count -ne 135) { throw "Expected 135 direct members after required runtime targets, found $($directMembers.Count)." }
 
         $associationCount = @($runtimeTargets.Values | ForEach-Object { $_.ModIds.Count } | Measure-Object -Sum).Sum
-        if ($runtimeTargets.Count -ne 32 -or $associationCount -ne 35) { throw "Expected 32 runtime targets and 35 mod associations, found $($runtimeTargets.Count) and $associationCount." }
+        if ($runtimeTargets.Count -ne 31 -or $associationCount -ne 33) { throw "Expected 31 runtime targets and 33 mod associations, found $($runtimeTargets.Count) and $associationCount." }
 
         $enumValues = @{}
         foreach ($enumKey in $enumDefinitions.Keys) {

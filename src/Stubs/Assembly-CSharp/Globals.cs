@@ -23,7 +23,7 @@ public class GameGlobals : Il2CppSystem.Object
         public Game(IntPtr pointer) : base(pointer) =>
             throw new NotSupportedException("Compile-time reference only.");
 
-        public static float TractorWorkInterval(Logic.FarmFeatureLevel featureLevel, bool antiCheat) =>
+        public static float TractorWorkInterval(Logic.FarmFeatureLevel tractorLevel, bool useLegacy, bool isMoving) =>
             throw new NotSupportedException("Compile-time reference only.");
 
         public static float TractorWorkSpeed(Logic.FarmFeatureLevel featureLevel) =>
@@ -196,9 +196,9 @@ public sealed class LocalPlayer : Player
 
     public void UpdateFarmTiles(
         Il2CppSystem.Collections.Generic.List<Logic.Farm.FarmTile> tiles,
-        bool firstPass,
-        bool secondPass,
-        bool thirdPass) =>
+        Logic.Farm.FarmTile.MoveOrRecycleMode forMoveOrRecycle,
+        bool isRecycle,
+        bool extendedCompatibility) =>
         throw new NotSupportedException("Compile-time reference only.");
 }
 

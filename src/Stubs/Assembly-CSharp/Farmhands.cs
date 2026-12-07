@@ -61,6 +61,12 @@ namespace View.Farmhands
 
         public void StartWorking(Logic.FarmTileId tileId) =>
             throw new NotSupportedException("Compile-time reference only.");
+
+        public double lastStateChangeTime
+        {
+            get => throw new NotSupportedException("Compile-time reference only.");
+            set => throw new NotSupportedException("Compile-time reference only.");
+        }
     }
 
     public class LocalFarmhandView : FarmhandView

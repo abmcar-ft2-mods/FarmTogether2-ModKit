@@ -140,13 +140,13 @@ public sealed class ContractTests
         GameApiContract contract = ContractJson.Load(Path.Combine(Root, "contracts/game-api.contract.json"));
         Assert.Equal(1, contract.SchemaVersion);
         Assert.Equal(63, contract.DirectTypes.Count);
-        Assert.Equal(137, contract.DirectMembers.Count);
+        Assert.Equal(135, contract.DirectMembers.Count);
         Assert.Equal(63, contract.DirectTypes.Select(x => $"{x.Assembly}:{x.Type}").Distinct(StringComparer.Ordinal).Count());
-        Assert.Equal(137, contract.DirectMembers.Select(x => $"{x.Assembly}:{x.DeclaringType}:{x.Signature}").Distinct(StringComparer.Ordinal).Count());
+        Assert.Equal(135, contract.DirectMembers.Select(x => $"{x.Assembly}:{x.DeclaringType}:{x.Signature}").Distinct(StringComparer.Ordinal).Count());
     }
 
     [Theory]
-    [InlineData("Assembly-CSharp", "Core.StageParameters", "class", "Il2CppSystem.Object")]
+    [InlineData("Assembly-CSharp", "Logic.Farm.FarmTile.MoveOrRecycleMode", "enum", "System.Enum")]
     [InlineData("Assembly-CSharp", "Logic.ActionPerformedType", "enum", "System.Enum")]
     [InlineData("Assembly-CSharp", "Logic.Farm.FarmData.ActionPerformedHandler", "class", "Il2CppSystem.MulticastDelegate")]
     [InlineData("Il2Cppmscorlib", "Il2CppSystem.Delegate", "class", "Il2CppSystem.Object")]
@@ -167,7 +167,7 @@ public sealed class ContractTests
     }
 
     [Theory]
-    [InlineData("Assembly-CSharp", "Core.StageParameters", "property", "System.Boolean IsOnline", true)]
+    [InlineData("Assembly-CSharp", "Logic.Farm.FarmTile", "method", "System.Boolean IsVehicleCompatible(Logic.Farm.FarmTile,Logic.Definition.FarmItemDefinition,Logic.Farm.FarmTile.MoveOrRecycleMode,System.Boolean)", false)]
     [InlineData("Assembly-CSharp", "Logic.FarmMoney", "method", "Logic.FarmMoney op_Multiply(Logic.FarmMoney,System.Single)", true)]
     [InlineData("Assembly-CSharp", "Logic.Farm.Buildings.BaseBuilding", "property", "System.UInt32 Id", false)]
     [InlineData("Assembly-CSharp", "Logic.Farm.FarmData", "property", "Logic.Farm.FarmData.ActionPerformedHandler OnTownActionPerformed", false)]
@@ -211,7 +211,7 @@ public sealed class ContractTests
 
     [Theory]
     [InlineData("com.abmcar.farmtogether2.qolmod", "GameGlobals.Game", "System.Single TractorWorkSpeed(Logic.FarmFeatureLevel)", true)]
-    [InlineData("com.abmcar.farmtogether2.automodrangemod", "LocalPlayer", "System.Void UpdateFarmTiles(Il2CppSystem.Collections.Generic.List<Logic.Farm.FarmTile>,System.Boolean,System.Boolean,System.Boolean)", true)]
+    [InlineData("com.abmcar.farmtogether2.automodrangemod", "LocalPlayer", "System.Void UpdateFarmTiles(Il2CppSystem.Collections.Generic.List<Logic.Farm.FarmTile>,Logic.Farm.FarmTile.MoveOrRecycleMode,System.Boolean,System.Boolean)", true)]
     [InlineData("com.abmcar.farmtogether2.automodrangemod", "LocalPlayer", "System.Void ReDoAutoTractor(Logic.FarmTileId,Il2CppSystem.Collections.Generic.List<Logic.Farm.FarmTile>)", true)]
     [InlineData("com.abmcar.farmtogether2.automodrangemod", "SelectedTilesTractorWork", "System.Void Apply(SelectedTiles,LocalPlayer)", true)]
     [InlineData("com.abmcar.farmtogether2.automodrangemod", "SelectedTilesTractorWork", "System.Boolean Check(SelectedTiles,LocalPlayer)", true)]
@@ -220,6 +220,7 @@ public sealed class ContractTests
     [InlineData("com.abmcar.farmtogether2.farmhandspeedmod", "Logic.Farm.Buildings.FarmhandBuilding", "System.Void Removed()", true)]
     [InlineData("com.abmcar.farmtogether2.farmhandspeedmod", "View.Farmhands.LocalFarmhandView", "System.Void UpdateIdle()", true)]
     [InlineData("com.abmcar.farmtogether2.farmhandspeedmod", "View.Farmhands.FarmhandView", "System.Single workDuration", false)]
+    [InlineData("com.abmcar.farmtogether2.farmhandspeedmod", "View.Farmhands.FarmhandView", "System.Double lastStateChangeTime", false)]
     public void RuntimeTargetIsExplicit(string modId, string type, string signature, bool required)
     {
         GameApiContract contract = ContractJson.Load(Path.Combine(Root, "contracts/game-api.contract.json"));
@@ -234,9 +235,9 @@ public sealed class ContractTests
     public void RequiredRuntimeTargetsArePartOfDirectSurface()
     {
         GameApiContract contract = ContractJson.Load(Path.Combine(Root, "contracts/game-api.contract.json"));
-        Assert.Equal(32, contract.RuntimeTargets.Count);
-        Assert.Equal(26, contract.RuntimeTargets.Count(x => x.Required));
-        Assert.Equal(35, contract.RuntimeTargets.Sum(target => target.ModIds.Count));
+        Assert.Equal(31, contract.RuntimeTargets.Count);
+        Assert.Equal(25, contract.RuntimeTargets.Count(x => x.Required));
+        Assert.Equal(33, contract.RuntimeTargets.Sum(target => target.ModIds.Count));
         foreach (RuntimeTargetContract target in contract.RuntimeTargets.Where(x => x.Required))
         {
             Assert.Contains(contract.DirectMembers, member =>

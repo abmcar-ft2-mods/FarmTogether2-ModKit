@@ -18,7 +18,7 @@ namespace Logic
 
     public enum FarmResourceType : byte
     {
-        Count = 52
+        Count = 53
     }
 
     public enum FarmTileState : byte
@@ -85,7 +85,13 @@ namespace Logic.Definition
             throw new NotSupportedException("Compile-time reference only.");
     }
 
-    public class CropDefinition : HarvestItemDefinition
+    public class PlantableItemDefinition : HarvestItemDefinition
+    {
+        public PlantableItemDefinition(IntPtr pointer) : base(pointer) =>
+            throw new NotSupportedException("Compile-time reference only.");
+    }
+
+    public class CropDefinition : PlantableItemDefinition
     {
         public CropDefinition(IntPtr pointer) : base(pointer) =>
             throw new NotSupportedException("Compile-time reference only.");
