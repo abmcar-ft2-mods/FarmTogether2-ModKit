@@ -7,5 +7,6 @@
   <ItemGroup>
     <PackageReference Include="Mono.Cecil" />
     <PackageReference Include="NuGet.Packaging" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
   </ItemGroup>
 </Project>

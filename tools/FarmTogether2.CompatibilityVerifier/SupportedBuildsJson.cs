@@ -49,8 +49,8 @@ internal static class SupportedBuildsJson
         if (buildsElement.ValueKind != JsonValueKind.Object)
             throw new InvalidDataException("Supported builds builds must be a JSON object.");
         List<JsonProperty> buildProperties = EnumerateUniqueProperties(buildsElement, "supported builds builds");
-        if (buildProperties.Count != 2)
-            throw new InvalidDataException("Supported builds must contain exactly two builds.");
+        if (buildProperties.Count is < 1 or > 2)
+            throw new InvalidDataException("Supported builds must contain one or two builds.");
 
         SortedDictionary<string, SupportedBuild> builds = new(StringComparer.Ordinal);
         foreach (JsonProperty property in buildProperties)

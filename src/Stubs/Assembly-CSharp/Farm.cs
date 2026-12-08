@@ -169,11 +169,18 @@ namespace Logic.Farm
         public bool IsEmptyContents =>
             throw new NotSupportedException("Compile-time reference only.");
 
+        public enum MoveOrRecycleMode : byte
+        {
+            None = 0,
+            Enqueue = 1,
+            Move = 2,
+        }
+
         public bool IsVehicleCompatible(
             FarmTile origin,
             Logic.Definition.FarmItemDefinition definition,
-            bool allowOverwrite,
-            bool tileModPriority) =>
+            MoveOrRecycleMode forMoveOrRecycle,
+            bool extendedCompatibility) =>
             throw new NotSupportedException("Compile-time reference only.");
     }
 }

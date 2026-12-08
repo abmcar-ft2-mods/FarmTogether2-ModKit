@@ -13,7 +13,7 @@ public sealed class StubAssemblyTests
     {
         GameApiContract contract = ContractJson.Load(Path.Combine(Root, "contracts/game-api.contract.json"));
         Assert.Equal(63, contract.DirectTypes.Count);
-        Assert.Equal(137, contract.DirectMembers.Count);
+        Assert.Equal(135, contract.DirectMembers.Count);
 
         Dictionary<string, ModuleDefinition> modules = ApprovedAssemblyVersions().ToDictionary(
             entry => entry.Key,
@@ -80,7 +80,7 @@ public sealed class StubAssemblyTests
         IReadOnlyList<TypeDefinition> gameTypes = GetAllTypes(module)
             .Where(type => type.IsPublic || type.IsNestedPublic)
             .ToList();
-        Assert.Equal(52, gameTypes.Count);
+        Assert.Equal(54, gameTypes.Count);
 
         IReadOnlyDictionary<string, string> expectedBases = new Dictionary<string, string>(StringComparer.Ordinal)
         {
@@ -91,7 +91,8 @@ public sealed class StubAssemblyTests
             ["Logic.Definition.ShopItemDefinition"] = "Logic.ItemDefinition",
             ["Logic.Definition.FarmItemDefinition"] = "Logic.Definition.ShopItemDefinition",
             ["Logic.Definition.HarvestItemDefinition"] = "Logic.Definition.FarmItemDefinition",
-            ["Logic.Definition.CropDefinition"] = "Logic.Definition.HarvestItemDefinition",
+            ["Logic.Definition.PlantableItemDefinition"] = "Logic.Definition.HarvestItemDefinition",
+            ["Logic.Definition.CropDefinition"] = "Logic.Definition.PlantableItemDefinition",
             ["Logic.Definition.FlowerDefinition"] = "Logic.Definition.HarvestItemDefinition",
             ["Logic.Definition.TreeDefinition"] = "Logic.Definition.HarvestItemDefinition",
             ["Logic.Definition.Town.TownItemDefinition"] = "Logic.Definition.ShopItemDefinition",
@@ -149,6 +150,10 @@ public sealed class StubAssemblyTests
         Assert.Equal("System.Byte", FindType(module, "Logic.FarmFloorType").Fields.Single(field => field.Name == "value__").FieldType.FullName);
         Assert.Equal("System.Byte", FindType(module, "Logic.FarmResourceType").Fields.Single(field => field.Name == "value__").FieldType.FullName);
         Assert.Equal("System.Byte", FindType(module, "Logic.FarmTileState").Fields.Single(field => field.Name == "value__").FieldType.FullName);
+        AssertEnumValue(module, "Logic.Farm.FarmTile.MoveOrRecycleMode", "None", 0);
+        AssertEnumValue(module, "Logic.Farm.FarmTile.MoveOrRecycleMode", "Enqueue", 1);
+        AssertEnumValue(module, "Logic.Farm.FarmTile.MoveOrRecycleMode", "Move", 2);
+        Assert.Equal("System.Byte", FindType(module, "Logic.Farm.FarmTile.MoveOrRecycleMode").Fields.Single(field => field.Name == "value__").FieldType.FullName);
     }
 
     [Fact]

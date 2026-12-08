@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.4 - 2026-12-07
+
+- Record Steam build `26706497` as the supported interop fingerprint for every mod.
+- Allow `supported-builds.json` to list the one installed build when every mod selects it.
+- Update `FarmTile.IsVehicleCompatible` and `LocalPlayer.UpdateFarmTiles` to `MoveOrRecycleMode` plus the separate recycle flag, and add the third `TractorWorkInterval` argument.
+- Record `FarmhandView.lastStateChangeTime` as a `double`. Drop contract entries no current plugin references: `StageParameters.IsOnline` and `MilkCharacterController.KinematicCharacterController_ICharacterController_UpdateVelocity`.
+- Insert `PlantableItemDefinition` between `HarvestItemDefinition` and `CropDefinition`. `FarmResourceType.Count` is 53.
+- Reference `System.Security.Cryptography.Pkcs` 8.0.2 so the locked build does not fail on the 8.0.1 advisories.
+
 ## 1.0.3 - 2026-08-25
 
 - Move ModKit host tooling and tests to .NET 10 while keeping game-facing stubs and packaged reference assemblies on `net6.0`.
