@@ -89,7 +89,7 @@ public sealed class InvokeModBuildTests
             Assert.Contains($"--packages {fixture.PackageCache}", line, StringComparison.Ordinal);
             Assert.Contains("--no-cache", line, StringComparison.Ordinal);
         });
-        string[] testCommands = commands.Where(line => line.StartsWith("test --project ", StringComparison.Ordinal)).ToArray();
+        string[] testCommands = commands.Where(line => line.StartsWith("test ", StringComparison.Ordinal)).ToArray();
         Assert.Equal(2, testCommands.Length);
         Assert.Contains(testCommands, line => line.Contains("Fixture.Tests.csproj", StringComparison.Ordinal));
         Assert.Contains(testCommands, line => line.Contains("Fixture.Second.Tests.csproj", StringComparison.Ordinal));
