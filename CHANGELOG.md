@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5 - 2026-12-07
+
+- Pass the test project to `dotnet test` as a positional argument so Visual Studio Test projects still run under the .NET 10 SDK.
+
 ## 1.0.4 - 2026-12-07
 
 - Record Steam build `26706497` as the supported interop fingerprint for every mod.
